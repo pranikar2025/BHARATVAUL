@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BHARATVAULT AI // India FinTech &amp; Commerce</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+
+<body>
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-glow glow-red"></div>
+  <div class="ambient-glow glow-silver"></div>
+  <div class="bg-grid"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo">₹AI</div>
+      <div>
+        <div class="brand-title">BHARATVAULT <span class="silver-grad">AI</span></div>
+        <div class="brand-sub">Payments · Lending · Micro-Investing · Built for India</div>
+      </div>
+    </div>
+
+    <nav class="nav-pills" id="nav-tabs">
+      <button class="nav-btn active" data-tab="payments" data-i18n="nav_payments">Payments &amp; Inclusion</button>
+      <button class="nav-btn" data-tab="lending" data-i18n="nav_lending">AI Lending</button>
+      <button class="nav-btn" data-tab="investing" data-i18n="nav_investing">Investing &amp; Hedge</button>
+      <button class="nav-btn" data-tab="architecture" data-i18n="nav_arch">Architecture</button>
+    </nav>
+
+    <div class="topbar-right">
+      <div class="lang-switch" id="lang-switch" title="Vernacular Financial Inclusion">
+        <button class="lang-btn active" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="hi">हिं</button>
+        <button class="lang-btn" data-lang="ta">தமி</button>
+      </div>
+      <button class="status-chip interactive-chip" id="btn-aa-modal" type="button">
+        <span class="live-dot" id="aa-dot"></span>
+        <span id="aa-status-text">UPI + AA Ready</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Account Aggregator & UPI Consent Modal -->
+  <div class="modal-backdrop" id="aa-modal" hidden>
+    <div class="modal-card">
+      <div class="card-head">
+        <div>
+          <div class="eyebrow" style="margin-bottom:4px">ACCOUNT AGGREGATOR · LIVE CONSENT</div>
+          <h2 data-i18n="aa_modal_title">UPI &amp; AA Cashflow Connection</h2>
+        </div>
+        <button class="btn-ghost btn-sm" id="btn-aa-close" type="button">Close</button>
+      </div>
+      <p class="muted" data-i18n="aa_modal_desc">
+        Toggle consent for your Indian bank &amp; UPI QR feeds. Disabling AA consent pauses instant cashflow lending
+        while keeping basic UPI payments active.
+      </p>
+      <div class="aa-fip-list">
+        <label class="aa-fip-item">
+          <span><strong>UPI QR Merchant Rail</strong> (PhonePe / GPay / BHIM)</span>
+          <input type="checkbox" id="aa-fip-upi" checked />
+        </label>
+        <label class="aa-fip-item">
+          <span><strong>Account Aggregator FIP</strong> (SBI / HDFC Savings &amp; Current)</span>
+          <input type="checkbox" id="aa-fip-bank" checked />
+        </label>
+        <label class="aa-fip-item">
+          <span><strong>ONDC &amp; GST Invoice Sync</strong> (MSME Order Verification)</span>
+          <input type="checkbox" id="aa-fip-gst" checked />
+        </label>
+      </div>
+      <div class="modal-footer">
+        <span class="brand-sub" id="aa-handle-lbl">AA Handle: kirana.store@finvu</span>
+        <button class="btn-primary btn-sm" id="btn-aa-sync" type="button" data-i18n="aa_sync_btn">Sync Cashflow to
+          AI</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- TAB 1: PAYMENTS & INCLUSION -->
+    <section id="tab-payments" class="tab-panel active">
+      <div class="hero-card">
+        <div class="hero-left">
+          <div class="eyebrow" id="i18n-eyebrow">FINTECH &amp; COMMERCE · BUILT FOR HOW INDIA ACTUALLY TRANSACTS</div>
+          <h1 id="i18n-hero-title">Turn Every <span class="silver-grad">UPI Transaction</span> Into Credit &amp; Wealth
+          </h1>
+          <p id="i18n-hero-desc">
+            Designed for kirana merchants, gig workers, and first-time investors. Accept zero-friction UPI payments,
+            unlock collateral-free working capital from cashflow, and auto-invest spare change on every scan.
+          </p>
+          <div class="preset-bar">
+            <button class="preset-chip active" data-upi-type="sale" data-amt="420">+ Kirana QR Sale ₹420</button>
+            <button class="preset-chip" data-upi-type="sale" data-amt="1280">+ ONDC Order ₹1,280</button>
+            <button class="preset-chip" data-upi-type="spend" data-amt="187">Spend Chai/Groceries ₹187</button>
+            <button class="preset-chip" data-upi-type="spend" data-amt="93">Auto-Rickshaw UPI ₹93</button>
+          </div>
+        </div>
+        <div class="hero-right">
+          <div class="render-frame tilt-3d">
+            <img src="/assets/hero-3d-vault.jpg" alt="BharatVault 3D Obsidian Silver Red Financial Core" />
+            <div class="render-caption">
+              <span>INDIA STACK // AI CORE</span>
+              <span class="red-tag">UPI · AA · ONDC · ON-CHAIN PROOF</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Clean KPI Cards -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label" data-i18n="kpi_bal">Merchant UPI Balance</div>
+          <div class="kpi-value" id="p-kpi-balance">₹24,850</div>
+          <div class="kpi-sub pos" data-i18n="kpi_bal_sub">0% MDR Instant Settlement</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label" data-i18n="kpi_ru">Auto Round-Up Vault</div>
+          <div class="kpi-value" id="p-kpi-roundup">₹1,460</div>
+          <div class="kpi-sub" id="p-kpi-roundup-sub">Saved from 84 daily UPI scans</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label" data-i18n="kpi_cred">Pre-Approved UPI Credit</div>
+          <div class="kpi-value" id="p-kpi-credit">₹85,000</div>
+          <div class="kpi-sub" data-i18n="kpi_cred_sub">No CIBIL / No Collateral Needed</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label" data-i18n="kpi_inc">Inclusion Shield</div>
+          <div class="kpi-value" id="p-kpi-lang">Active</div>
+          <div class="kpi-sub" id="p-kpi-coach">EN / हिन्दी / தமிழ் Guided</div>
+        </div>
+      </div>
+
+      <!-- Interactive Tap-to-Transact Realistic Photo Cards -->
+      <div class="arch-section-title" data-i18n="tap_section_title">Tap Any Real-World Scenario to Simulate Live India
+        Stack Flow</div>
+      <div class="photo-action-grid">
+        <div class="photo-card render-frame tilt-3d" data-card-action="sale" data-amt="500" role="button" tabindex="0">
+          <img src="/assets/upi-scan-real.jpg" alt="Smartphone scanning UPI QR payment standee" />
+          <div class="photo-overlay">
+            <span class="photo-pill" data-i18n="card1_pill">TAP TO SCAN QR (+₹500)</span>
+            <h3 data-i18n="card1_title">Zero-MDR Merchant QR Sale</h3>
+            <p data-i18n="card1_desc">Instant settlement into merchant wallet &amp; live credit score boost.</p>
+          </div>
+          <div class="photo-flash"></div>
+        </div>
+
+        <div class="photo-card render-frame tilt-3d" data-card-action="spend" data-amt="187" role="button" tabindex="0">
+          <img src="/assets/merchant-upi-real.jpg" alt="Kirana merchant UPI counter transaction" />
+          <div class="photo-overlay">
+            <span class="photo-pill" data-i18n="card2_pill">TAP TO SPEND ₹187 → SAVE ₹13</span>
+            <h3 data-i18n="card2_title">Automatic Spare-Change Vault</h3>
+            <p data-i18n="card2_desc">Rounds daily spends up to ₹200 and auto-invests the ₹13 difference.</p>
+          </div>
+          <div class="photo-flash"></div>
+        </div>
+
+        <div class="photo-card render-frame tilt-3d" data-card-action="sale" data-amt="1280" role="button" tabindex="0">
+          <img src="/assets/inclusion-worker-real.jpg" alt="Young Indian gig worker checking mobile UPI earnings" />
+          <div class="photo-overlay">
+            <span class="photo-pill" data-i18n="card3_pill">TAP FOR GIG / ONDC PAYOUT (+₹1,280)</span>
+            <h3 data-i18n="card3_title">Gig &amp; ONDC Cashflow Credit</h3>
+            <p data-i18n="card3_desc">Turns daily delivery &amp; ONDC payouts into collateral-free credit limit.</p>
+          </div>
+          <div class="photo-flash"></div>
+        </div>
+      </div>
+
+      <!-- Clean Two-Column Workspace -->
+      <div class="two-col-wide">
+        <div class="card">
+          <div class="card-head">
+            <h2 data-i18n="upi_card_title">Live UPI Cashflow &amp; Spare-Change Engine</h2>
+            <button id="btn-upi-reset" class="btn-ghost btn-sm" data-i18n="btn_reset">Reset Ledger</button>
+          </div>
+          <p class="muted" data-i18n="upi_card_desc">
+            Every outgoing UPI spend automatically rounds up to the nearest ₹10/₹50 into your micro-savings vault.
+            Every incoming QR sale builds verifiable cashflow history for instant MSME credit.
+          </p>
+          <div class="upi-chart-wrap" id="upi-flow-chart"></div>
+          <div class="upi-form-row">
+            <select id="upi-mode">
+              <option value="sale">Incoming Merchant QR Sale (+₹)</option>
+              <option value="spend">Outgoing Consumer UPI Spend (Auto Round-Up)</option>
+            </select>
+            <input type="number" id="upi-custom-amt" value="234" min="1" max="100000" />
+            <button id="btn-upi-exec" class="btn-primary">Process UPI</button>
+          </div>
+          <div class="event-log" id="upi-ledger"></div>
+        </div>
+
+        <div class="card ai-panel">
+          <div class="ai-layout">
+            <div class="ai-core-visual">
+              <div class="render-frame square-frame tilt-3d">
+                <img src="/assets/ai-3d-core.jpg" alt="3D Silver and Red AI Inclusion Core" />
+              </div>
+              <div class="goal-meter">
+                <div class="fbar-meta">
+                  <span data-i18n="goal_lbl">₹5,000 Safety Buffer</span>
+                  <strong id="goal-pct-lbl">29%</strong>
+                </div>
+                <div class="fbar-track">
+                  <div class="fbar-fill red" id="goal-bar-fill" style="width:29%"></div>
+                </div>
+              </div>
+            </div>
+            <div class="ai-content">
+              <div class="card-head">
+                <div class="ai-title-stack">
+                  <span class="ai-badge">VERNACULAR AI COACH</span>
+                  <h2 id="coach-heading">Inclusion Intelligence</h2>
+                </div>
+                <span class="verdict-pill tone-emerald">LIVE</span>
+              </div>
+              <div class="diagnostics-list" id="coach-tips"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: AI LENDING -->
+    <section id="tab-lending" class="tab-panel">
+      <!-- Realistic Merchant Showcase + Score Gauge -->
+      <div class="lend-hero-card">
+        <div class="lend-photo-wrap">
+          <div class="render-frame tilt-3d">
+            <img src="/assets/merchant-upi-real.jpg" alt="Indian kirana store owner accepting UPI QR payment" />
+            <div class="render-caption">
+              <span data-i18n="lend_photo_cap">REAL MERCHANT PROFILE · KIRANA UPI QR</span>
+              <span class="red-tag" data-i18n="lend_photo_tag">ZERO COLLATERAL</span>
+            </div>
+          </div>
+        </div>
+        <div class="lend-hero-right">
+          <div class="lend-gauge-row">
+            <div class="score-gauge-wrap" id="lend-score-gauge"></div>
+            <div class="lend-hero-copy">
+              <div class="eyebrow" data-i18n="lend_eyebrow">ACCOUNT AGGREGATOR + UPI UNDERWRITING</div>
+              <h2 data-i18n="lend_hero_title">Instant Cashflow Credit Decision</h2>
+              <p class="muted" style="margin-bottom:12px" data-i18n="lend_hero_desc">
+                Evaluates 30-day UPI QR regularity, ticket stability, and GST invoices in real time—replacing legacy
+                paperwork and physical collateral.
+              </p>
+              <div class="compare-pills">
+                <div class="cmp-pill"><span>Collateral</span><strong>₹0 (Cashflow)</strong></div>
+                <div class="cmp-pill"><span>Approval</span><strong>&lt; 10 Seconds</strong></div>
+                <div class="cmp-pill"><span>Repayment</span><strong>Daily UPI Split</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="studio-grid">
+        <aside class="card controls-card">
+          <div class="card-head">
+            <h2 data-i18n="lend_inputs_title">Cashflow Inputs (AA / UPI)</h2>
+            <button id="btn-underwrite" class="btn-primary btn-sm">Score</button>
+          </div>
+
+          <div class="control-group">
+            <label>Monthly UPI Inflow <span class="val-pill" id="l-lbl-inflow">₹85,000</span></label>
+            <input type="range" id="l-inflow" min="10000" max="500000" step="5000" value="85000" />
+          </div>
+
+          <div class="control-row">
+            <div class="control-group">
+              <label>Active Days/Mo <span class="val-pill" id="l-lbl-days">26d</span></label>
+              <input type="range" id="l-days" min="5" max="30" value="26" />
+            </div>
+            <div class="control-group">
+              <label>Avg Ticket <span class="val-pill" id="l-lbl-ticket">₹240</span></label>
+              <input type="range" id="l-ticket" min="20" max="2500" step="20" value="240" />
+            </div>
+          </div>
+
+          <div class="control-row">
+            <div class="control-group">
+              <label>Bounce Rate <span class="val-pill" id="l-lbl-bounce">1.5%</span></label>
+              <input type="range" id="l-bounce" min="0" max="15" step="0.5" value="1.5" />
+            </div>
+            <div class="control-group">
+              <label>Tenure <span class="val-pill" id="l-lbl-tenure">90d</span></label>
+              <input type="range" id="l-tenure" min="30" max="365" step="15" value="90" />
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label>Requested Credit <span class="val-pill" id="l-lbl-req">₹50,000</span></label>
+            <input type="range" id="l-req" min="5000" max="400000" step="5000" value="50000" />
+          </div>
+
+          <div class="check-row">
+            <input type="checkbox" id="l-gst" checked />
+            <label for="l-gst">GST / ONDC Invoice History Verified</label>
+          </div>
+        </aside>
+
+        <div class="studio-main">
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-label">AI Cashflow Score</div>
+              <div class="kpi-value" id="lk-score">—</div>
+              <div class="kpi-sub" id="lk-tier">—</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Approved Limit</div>
+              <div class="kpi-value" id="lk-approved">—</div>
+              <div class="kpi-sub" id="lk-max">Max Eligible: —</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Daily UPI Auto-Settle</div>
+              <div class="kpi-value" id="lk-daily">—</div>
+              <div class="kpi-sub" id="lk-pct">—</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Interest Rate (APR)</div>
+              <div class="kpi-value" id="lk-apr">—</div>
+              <div class="kpi-sub" id="lk-total">Total Repay: —</div>
+            </div>
+          </div>
+
+          <!-- Graph 1: Repayment & Cashflow Cushion Curve -->
+          <div class="card chart-card">
+            <div class="card-head">
+              <div>
+                <h2 data-i18n="lend_graph_title">Repayment Payoff vs. Cumulative UPI Inflow</h2>
+                <div class="legend-row">
+                  <span class="legend-item"><i class="swatch sw-silver"></i> Cumulative UPI Sales (₹)</span>
+                  <span class="legend-item"><i class="swatch sw-red"></i> Remaining Loan Balance (₹)</span>
+                  <span class="legend-item"><i class="swatch sw-chrome"></i> Cumulative Repaid (₹)</span>
+                </div>
+              </div>
+              <div class="hover-readout" id="lend-hover">Hover graph to inspect day</div>
+            </div>
+            <div class="chart-wrap short-chart" id="lend-chart-wrap"></div>
+          </div>
+
+          <!-- Graph 2 + Decision: Factor Bar Chart & Insights -->
+          <div class="two-col-wide">
+            <div class="card">
+              <div class="card-head">
+                <h2 data-i18n="lend_factor_title">AI Score Factor Breakdown</h2>
+                <span class="brand-sub">300–900 Scale</span>
+              </div>
+              <div class="factor-bars" id="lend-factor-bars"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h2 data-i18n="lend_decision_title">Underwriting Decision</h2>
+                <span class="verdict-pill" id="lk-verdict">—</span>
+              </div>
+              <div class="diagnostics-list" id="lk-insights"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: INVESTING & HEDGING -->
+    <section id="tab-investing" class="tab-panel">
+      <div class="studio-grid">
+        <aside class="card controls-card">
+          <div class="card-head">
+            <h2>Micro-Investing Plan</h2>
+            <button id="btn-invest" class="btn-primary btn-sm">Simulate</button>
+          </div>
+
+          <div class="control-group">
+            <label>Portfolio Allocation</label>
+            <select id="i-strategy">
+              <option value="liquid_shield">Liquid T-Bill Shield (7.2% p.a.)</option>
+              <option value="balanced_india" selected>Balanced Gold + Equity SIP (10.5% p.a.)</option>
+              <option value="btc_hedged">Global Hedge + BTCDOWN Shield (−1x Core)</option>
+            </select>
+          </div>
+
+          <div class="control-row">
+            <div class="control-group">
+              <label>UPI Scans/Day <span class="val-pill" id="i-lbl-txns">4</span></label>
+              <input type="range" id="i-txns" min="1" max="15" value="4" />
+            </div>
+            <div class="control-group">
+              <label>Avg Round-Up <span class="val-pill" id="i-lbl-ru">₹18</span></label>
+              <input type="range" id="i-ru" min="5" max="100" step="1" value="18" />
+            </div>
+          </div>
+
+          <div class="control-row">
+            <div class="control-group">
+              <label>Extra Daily SIP <span class="val-pill" id="i-lbl-sip">₹50</span></label>
+              <input type="range" id="i-sip" min="0" max="500" step="10" value="50" />
+            </div>
+            <div class="control-group">
+              <label>Months <span class="val-pill" id="i-lbl-mo">12m</span></label>
+              <input type="range" id="i-mo" min="3" max="48" step="3" value="12" />
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label>Market Stress Shock <span class="val-pill" id="i-lbl-shock">0%</span></label>
+            <input type="range" id="i-shock" min="-50" max="50" step="5" value="0" />
+          </div>
+
+          <details class="advanced-drawer">
+            <summary>Repository Quant Stress Archive (132 Scenarios)</summary>
+            <div class="drawer-body">
+              <p class="muted" style="margin-bottom:10px">
+                Backed by <code>simulation/results.csv</code> &amp; <code>BTCDownVault.sol</code> inverse hedge math
+                (<code>NAV = NAV₀×(2−P/P₀)</code>).
+              </p>
+              <select id="i-core-select"></select>
+              <div id="i-core-summary" class="mini-stat-box" style="margin-top:10px"></div>
+            </div>
+          </details>
+        </aside>
+
+        <div class="studio-main">
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-label">Daily Micro-Save</div>
+              <div class="kpi-value" id="ik-daily">—</div>
+              <div class="kpi-sub" id="ik-monthly">—</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Total Contributed</div>
+              <div class="kpi-value" id="ik-contrib">—</div>
+              <div class="kpi-sub">100% Automated via UPI</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Projected Wealth</div>
+              <div class="kpi-value" id="ik-proj">—</div>
+              <div class="kpi-sub" id="ik-yield">—</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Estimated Gain</div>
+              <div class="kpi-value pos" id="ik-gain">—</div>
+              <div class="kpi-sub" id="ik-hedge">—</div>
+            </div>
+          </div>
+
+          <div class="card chart-card">
+            <div class="card-head">
+              <div>
+                <h2>INR Wealth Growth Trajectory</h2>
+                <div class="legend-row">
+                  <span class="legend-item"><i class="swatch sw-silver"></i> Projected Value (₹)</span>
+                  <span class="legend-item"><i class="swatch sw-red"></i> Principal Contributed (₹)</span>
+                </div>
+              </div>
+              <div class="hover-readout" id="inv-hover">Hover chart to inspect month</div>
+            </div>
+            <div class="chart-wrap" id="inv-chart-wrap"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: ARCHITECTURE (MEANINGFUL & CLEAR) -->
+    <section id="tab-architecture" class="tab-panel">
+      <div class="card arch-hero">
+        <div class="arch-hero-copy">
+          <div class="eyebrow" data-i18n="arch_eyebrow">INDIA FINTECH &amp; COMMERCE ARCHITECTURE</div>
+          <h2 data-i18n="arch_title">Built for <span class="silver-grad">How India Actually Transacts</span></h2>
+          <p data-i18n="arch_desc">
+            Instead of forcing small merchants and daily earners into paperwork-heavy legacy banking,
+            BharatVault AI connects UPI cashflows directly to credit underwriting, spare-change investing, and
+            verifiable on-chain risk reserves.
+          </p>
+        </div>
+        <div class="equation-pill">
+          <div class="eq-part">
+            <span class="eq-val">UPI</span>
+            <span class="eq-lbl" data-i18n="eq_1">Daily Rails</span>
+          </div>
+          <span class="eq-op">+</span>
+          <div class="eq-part eq-red">
+            <span class="eq-val">AA AI</span>
+            <span class="eq-lbl" data-i18n="eq_2">Cashflow Credit</span>
+          </div>
+          <span class="eq-op">=</span>
+          <div class="eq-part eq-result">
+            <span class="eq-val" data-i18n="eq_3_val">Inclusion</span>
+            <span class="eq-lbl" data-i18n="eq_3">Credit &amp; Wealth</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="arch-section-title" data-i18n="arch_s1">1. Four-Pillar India Stack Flow</div>
+      <div class="flow-grid">
+        <div class="flow-card">
+          <div class="flow-step" data-i18n="p1_tag">PILLAR 01 · PAYMENTS</div>
+          <h3 data-i18n="p1_title">Zero-Friction UPI &amp; QR</h3>
+          <p data-i18n="p1_desc">Captures everyday merchant QR sales and consumer UPI spends with zero MDR friction and
+            instant round-up capture.</p>
+        </div>
+        <div class="flow-card">
+          <div class="flow-step" data-i18n="p2_tag">PILLAR 02 · LENDING</div>
+          <h3 data-i18n="p2_title">Cashflow Underwriting</h3>
+          <p data-i18n="p2_desc">Scores 30-day UPI consistency and GST/ONDC invoices via Account Aggregator—unlocking
+            working capital without collateral.</p>
+        </div>
+        <div class="flow-card">
+          <div class="flow-step" data-i18n="p3_tag">PILLAR 03 · INVESTING</div>
+          <h3 data-i18n="p3_title">Sachet Micro-SIP &amp; Hedge</h3>
+          <p data-i18n="p3_desc">Routes spare change (₹10–₹100/day) into liquid yield, gold, or capped
+            downside-protection sleeves powered by our vault math.</p>
+        </div>
+        <div class="flow-card">
+          <div class="flow-step" data-i18n="p4_tag">PILLAR 04 · INCLUSION</div>
+          <h3 data-i18n="p4_title">Vernacular AI Guidance</h3>
+          <p data-i18n="p4_desc">Explains credit terms, daily deductions, and market risk in English, Hindi, and Tamil
+            with zero hidden jargon.</p>
+        </div>
+      </div>
+
+      <div class="arch-two-col">
+        <div class="card">
+          <div class="card-head">
+            <h2 data-i18n="arch_s2">2. Real Merchant Example (Kirana Store)</h2>
+            <span class="brand-sub" data-i18n="arch_s2_sub">Daily UPI Cashflow Model</span>
+          </div>
+          <div class="payoff-grid">
+            <div class="payoff-card payoff-win">
+              <div class="payoff-tag" data-i18n="ex1_tag">DAILY QR INFLOW: ₹3,200 / DAY (26 DAYS/MO)</div>
+              <div class="payoff-main" data-i18n="ex1_main">AI Score: 785 · Prime Merchant</div>
+              <div class="payoff-sub" data-i18n="ex1_sub">Pre-approved for <strong>₹1,50,000</strong> working capital in
+                seconds—zero physical collateral.</div>
+            </div>
+            <div class="payoff-card">
+              <div class="payoff-tag" data-i18n="ex2_tag">REPAYMENT VIA DAILY UPI SPLIT</div>
+              <div class="payoff-main" data-i18n="ex2_main">₹1,714 / Day Auto-Settle</div>
+              <div class="payoff-sub" data-i18n="ex2_sub">Deducts automatically from daily QR settlements—never burdens
+                low-sale days blindly.</div>
+            </div>
+            <div class="payoff-card payoff-risk">
+              <div class="payoff-tag" data-i18n="ex3_tag">AUTOMATED WEALTH + RISK GUARDRAIL</div>
+              <div class="payoff-main" data-i18n="ex3_main">₹122 / Day Spare-Change Reserve</div>
+              <div class="payoff-sub" data-i18n="ex3_sub">Builds ₹46,000+/yr emergency buffer; AI blocks risky leverage
+                for retail inclusion accounts.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2 data-i18n="arch_s3">3. Safety, Privacy &amp; On-Chain Verification</h2>
+            <span class="brand-sub" data-i18n="arch_s3_sub">Repo Integration</span>
+          </div>
+          <div class="safety-grid">
+            <div class="safety-item">
+              <div class="safety-title" data-i18n="sf1_t">Consent-First AA Data</div>
+              <p data-i18n="sf1_d">Credit scoring uses read-only cashflow metrics—bounce rate, active days, and ticket
+                stability.</p>
+            </div>
+            <div class="safety-item">
+              <div class="safety-title" data-i18n="sf2_t">Sachet Repayment Cap</div>
+              <p data-i18n="sf2_d">AI rejects any loan whose daily auto-deduction exceeds 25% of average daily UPI
+                inflow.</p>
+            </div>
+            <div class="safety-item">
+              <div class="safety-title" data-i18n="sf3_t">Dual-Oracle Circuit Breaker</div>
+              <p data-i18n="sf3_d">Hedging reserve inherits <code>BTCDownVault.sol</code> protections (&gt;1% oracle
+                guard &amp; ±15% breaker).</p>
+            </div>
+            <div class="safety-item">
+              <div class="safety-title" data-i18n="sf4_t">Verified Simulation Suite</div>
+              <p data-i18n="sf4_d">Includes 132 quant stress scenarios and 139 passing offline Foundry smart-contract
+                tests.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+
+</html>

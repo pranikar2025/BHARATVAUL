@@ -1,0 +1,21 @@
+# Foundry
+out/
+cache/
+lib/
+broadcast/
+.env
+*.log
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+
+RELATORIO_VIABILIDADE.md
+.hourly-log.md
+lcov.info
